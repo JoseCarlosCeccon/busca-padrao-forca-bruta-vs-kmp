@@ -83,10 +83,8 @@ export async function runBenchmark(config, onProgress = () => {}) {
 export function calculateGrowth(rows) {
   return rows.slice(1).map((current, index) => {
     const previous = rows[index];
-    const bfPredicted = current.patternMode === 'fixed'
-      ? current.n / previous.n
-      : ((current.n - current.m + 1) * current.m)
-        / ((previous.n - previous.m + 1) * previous.m);
+    const bfPredicted = ((current.n - current.m + 1) * current.m)
+      / Math.max(1, (previous.n - previous.m + 1) * previous.m);
     const kmpPredicted = (current.n + current.m) / (previous.n + previous.m);
     const bfMeasured = current.bfComparisons / Math.max(1, previous.bfComparisons);
     const kmpMeasured = current.kmpComparisons / Math.max(1, previous.kmpComparisons);

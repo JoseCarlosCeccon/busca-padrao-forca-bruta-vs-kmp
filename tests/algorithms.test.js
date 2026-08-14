@@ -68,3 +68,17 @@ test('benchmark executa medições reais e valida os algoritmos', async () => {
   assert.ok(rows[0].bfComparisons > rows[0].kmpComparisons);
   assert.equal(rows[0].occurrences, 0);
 });
+
+test('contadores refletem o pior cenário repetitivo', () => {
+  const bf = bruteForceSearch('AAAAAAAAAA', 'AAAAB');
+  const kmp = kmpSearch('AAAAAAAAAA', 'AAAAB');
+  assert.equal(bf.alignments, 6);
+  assert.equal(bf.comparisons, 30);
+  assert.equal(bf.occurrences.length, 0);
+  assert.ok(kmp.totalComparisons < bf.comparisons);
+});
+
+test('texto vazio é válido e produz zero ocorrências', () => {
+  assert.deepEqual(bruteForceSearch('', 'A').occurrences, []);
+  assert.deepEqual(kmpSearch('', 'A').occurrences, []);
+});
