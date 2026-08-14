@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Análise matemática de Força Bruta e KMP.">
+  <meta name="theme-color" content="#f3f3f0">
+  <title>Teoria — PatternLab</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="page-hero shell">
+      <p class="eyebrow"><span></span> ANÁLISE MATEMÁTICA / 03</p>
+      <div><h1>Por que o KMP<br><em>não olha para trás?</em></h1><p>A vantagem está em preservar o conhecimento adquirido quando uma comparação falha.</p></div>
+      <div class="page-number">03</div>
+    </section>
+
+    <section id="teoria" class="section theory-section">
+      <div class="shell">
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow"><span></span> COMPLEXIDADES</p><h2>Do alinhamento<br><em>à ordem assintótica.</em></h2></div>
+          <p>As duas estratégias produzem as mesmas posições, mas realizam quantidades diferentes de trabalho para chegar até elas.</p>
+        </div>
+        <div class="complexity-comparison">
+          <article class="complexity-card brute-card">
+            <div class="card-index">01 / FORÇA BRUTA</div><h3>T(n,m) ≈ <em>(n − m + 1)m</em></h3>
+            <p>Existem <strong>n − m + 1</strong> alinhamentos possíveis. No pior caso, cada alinhamento consome até <strong>m</strong> comparações.</p>
+            <dl><div><dt>Melhor caso</dt><dd>Ω(n − m + 1)*</dd></div><div><dt>Pior caso</dt><dd>Θ(nm)</dd></div><div><dt>Espaço auxiliar</dt><dd>Θ(1)</dd></div></dl>
+            <small>* Considerando busca por todas as ocorrências e m ≤ n. O caso médio depende do alfabeto e da distribuição das entradas.</small>
+          </article>
+          <article class="complexity-card kmp-card">
+            <div class="card-index">02 / KNUTH–MORRIS–PRATT</div><h3>T(n,m) = <em>Θ(m) + Θ(n)</em></h3>
+            <p>A LPS registra o maior prefixo próprio que também é sufixo. Em um mismatch, <strong>j</strong> recua pela tabela, mas <strong>i</strong> não volta.</p>
+            <dl><div><dt>Construção LPS</dt><dd>Θ(m)</dd></div><div><dt>Busca</dt><dd>Θ(n)</dd></div><div><dt>Espaço auxiliar</dt><dd>Θ(m)</dd></div></dl>
+            <small>Cada índice avança ou recua de forma amortizada limitada, garantindo Θ(n + m) para preparação e busca.</small>
+          </article>
+        </div>
+
+        <div class="notation-section">
+          <div class="subsection-heading"><div><span>NOTAÇÃO ASSINTÓTICA</span><h3>O, Ω e Θ não são sinônimos</h3></div><p>Cada símbolo responde a uma pergunta matemática diferente sobre o crescimento.</p></div>
+          <div class="notation-grid">
+            <article><b>O</b><span>LIMITE SUPERIOR</span><p>O algoritmo não cresce assintoticamente mais rápido que esse limite.</p><strong>BF: O(nm)<br>KMP: O(n + m)</strong></article>
+            <article><b>Ω</b><span>LIMITE INFERIOR</span><p>O algoritmo precisa de pelo menos esta ordem de trabalho no modelo adotado.</p><strong>Busca completa: Ω(n − m + 1)<br>KMP total: Ω(n + m)</strong></article>
+            <article><b>Θ</b><span>ORDEM EXATA</span><p>Limites superior e inferior coincidem assintoticamente para o caso descrito.</p><strong>BF pior caso: Θ(nm)<br>KMP total: Θ(n + m)</strong></article>
+          </div>
+        </div>
+
+        <div class="fixed-vs-proportional">
+          <div><span>EXPERIMENTO A</span><h3>m fixo</h3><p>Se m é constante, O(nm) se comporta como O(n) em função de n. O tempo pode parecer linear sem contradizer a análise.</p><code>fator previsto ≈ n₂ / n₁</code></div>
+          <div><span>EXPERIMENTO B</span><h3>m proporcional a n</h3><p>Com m = n/10 e entrada desfavorável, o produto nm cresce quadraticamente, enquanto KMP permanece linear.</p><code>BF ≈ (n₂ / n₁)²</code></div>
+        </div>
+
+        <div class="validation-card">
+          <div><span>VALIDAÇÃO AUTOMATIZADA</span><h3>Os algoritmos concordam?</h3><p>Execute a matriz de casos: início, meio, fim, inexistente, sobreposições, padrão maior e strings repetitivas.</p></div>
+          <button id="run-validation" class="button light" type="button">EXECUTAR TESTES <span>→</span></button>
+          <output id="validation-output">AGUARDANDO</output>
+        </div>
+      </div>
+    </section>
+    <section class="next-page shell"><span>APLIQUE O CONTEÚDO</span><div><h2>Volte à demonstração.</h2><a class="button primary" href="./comparador.html">ABRIR COMPARADOR <span>→</span></a></div></section>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="./js/teoria.js"></script>
+</body>
+</html>

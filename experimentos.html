@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Benchmarks reais de Força Bruta e KMP.">
+  <meta name="theme-color" content="#f3f3f0">
+  <title>Experimentos — PatternLab</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="page-hero shell">
+      <p class="eyebrow"><span></span> ANÁLISE EMPÍRICA / 02</p>
+      <div><h1>Meça. Compare.<br><em>Questione.</em></h1><p>Execute benchmarks reais, observe os contadores e confronte as medições com o crescimento matemático previsto.</p></div>
+      <div class="page-number">02</div>
+    </section>
+
+    <section id="empirica" class="section shell empirical-section">
+      <div class="section-heading split-heading">
+        <div><p class="eyebrow"><span></span> CONFIGURE O EXPERIMENTO</p><h2>Dados reais,<br><em>sem valores fictícios.</em></h2></div>
+        <p>Cada ponto vem de execuções no seu navegador: aquecimento, medições, descarte dos extremos e média das amostras restantes.</p>
+      </div>
+      <div class="benchmark-layout">
+        <form id="benchmark-form" class="benchmark-config">
+          <div class="config-heading"><span>CONFIGURAÇÃO</span><b id="benchmark-status">PRONTO</b></div>
+          <label>EXPERIMENTO<select id="experiment-mode"><option value="fixed">A — m fixo</option><option value="proportional">B — m proporcional a n</option></select></label>
+          <label>CENÁRIO<select id="scenario-select"><option value="adversarial">Repetitivo desfavorável</option><option value="random">Aleatório (semente fixa)</option><option value="periodic">Periódico</option></select></label>
+          <label>TAMANHOS DE n<input id="sizes-input" value="100, 500, 1000, 5000, 10000, 50000, 100000"></label>
+          <label id="fixed-pattern-field">TAMANHO FIXO DE m<input id="benchmark-pattern-size" type="number" min="1" max="10000" value="16"></label>
+          <label id="proportion-field" hidden>PROPORÇÃO m / n<select id="proportion-select"><option value="0.1">10%</option><option value="0.05">5%</option><option value="0.2">20%</option></select></label>
+          <label>EXECUÇÕES MEDIDAS<select id="runs-select"><option value="10">10 (recomendado)</option><option value="20">20</option><option value="5">5 (rápido)</option></select></label>
+          <div id="benchmark-warning" class="benchmark-warning" hidden></div>
+          <button id="run-benchmark" class="button primary" type="submit">EXECUTAR BENCHMARK <span>→</span></button>
+          <button id="export-csv" class="button ghost" type="button" disabled>EXPORTAR CSV <span>↓</span></button>
+        </form>
+        <div class="benchmark-main">
+          <div class="benchmark-intro" id="benchmark-empty"><span class="huge-number">10×</span><div><strong>MEDIÇÕES POR CONFIGURAÇÃO</strong><p>Os gráficos permanecem vazios até a execução. Nenhum resultado é inventado ou armazenado no código.</p></div></div>
+          <div id="benchmark-results" hidden>
+            <div class="chart-toolbar"><strong>DADOS MEDIDOS</strong><label>ESCALA <select id="scale-select"><option value="linear">Normal</option><option value="logarithmic">Log-log</option></select></label></div>
+            <div class="charts-grid">
+              <article class="chart-card"><div><span>01</span><h3>Tempo × tamanho</h3></div><div class="chart-wrap"><canvas id="time-chart"></canvas></div></article>
+              <article class="chart-card"><div><span>02</span><h3>Comparações × tamanho</h3></div><div class="chart-wrap"><canvas id="comparisons-chart"></canvas></div></article>
+              <article class="chart-card"><div><span>03</span><h3>Speedup do KMP</h3></div><div class="chart-wrap"><canvas id="speedup-chart"></canvas></div></article>
+              <article class="chart-card"><div><span>04</span><h3>Operações normalizadas</h3></div><div class="chart-wrap"><canvas id="normalized-chart"></canvas></div></article>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="benchmark-table-section" class="data-section" hidden>
+        <div class="subsection-heading"><div><span>RESULTADOS EXPERIMENTAIS</span><h3>Tabela comparativa</h3></div><p>Tempos em milissegundos. “—” indica medição abaixo do limiar confiável do temporizador.</p></div>
+        <div class="table-scroll"><table id="benchmark-table"><thead><tr><th>n</th><th>m</th><th>Cenário</th><th>BF tempo</th><th>KMP prep.</th><th>KMP busca</th><th>KMP total</th><th>Comp. BF</th><th>Comp. KMP</th><th>Speedup</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div id="growth-section" class="growth-section" hidden>
+        <div class="subsection-heading"><div><span>TEORIA × PRÁTICA</span><h3>A teoria previu a prática?</h3></div><p id="growth-explanation"></p></div>
+        <div class="table-scroll"><table id="growth-table"><thead><tr><th>Intervalo</th><th>BF previsto</th><th>BF medido</th><th>Erro BF</th><th>KMP previsto</th><th>KMP medido</th><th>Erro KMP</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+    <section class="next-page shell"><span>PRÓXIMA ETAPA</span><div><h2>Entenda a matemática.</h2><a class="button primary" href="./teoria.html">IR PARA TEORIA <span>→</span></a></div></section>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="./js/experimentos.js"></script>
+</body>
+</html>

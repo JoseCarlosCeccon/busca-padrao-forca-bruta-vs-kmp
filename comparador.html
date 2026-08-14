@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare Força Bruta e KMP passo a passo.">
+  <meta name="theme-color" content="#f3f3f0">
+  <title>Comparador — PatternLab</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="page-hero shell">
+      <p class="eyebrow"><span></span> LABORATÓRIO INTERATIVO / 01</p>
+      <div><h1>Comparador de<br><em>busca de padrões.</em></h1><p>Insira um texto e um padrão, execute os algoritmos e acompanhe o trabalho real realizado por cada estratégia.</p></div>
+      <div class="page-number">01</div>
+    </section>
+
+    <section id="comparador" class="section shell comparator-section">
+      <div class="section-heading split-heading">
+        <div><p class="eyebrow"><span></span> CONFIGURE A BUSCA</p><h2>Texto, padrão<br><em>e algoritmo.</em></h2></div>
+        <p>Cada comparação é executada manualmente e contabilizada — sem <code>indexOf</code>, regex ou resultados simulados.</p>
+      </div>
+      <div class="workspace-card">
+        <form id="search-form" class="search-form" novalidate>
+          <div class="field field-wide"><label for="text-input"><span>01</span> TEXTO <b id="text-count">19 caracteres</b></label><textarea id="text-input" rows="3" spellcheck="false">ABABDABACDABABCABAB</textarea></div>
+          <div class="field"><label for="pattern-input"><span>02</span> PADRÃO <b id="pattern-count">9 caracteres</b></label><input id="pattern-input" value="ABABCABAB" spellcheck="false"></div>
+          <div class="field"><label for="algorithm-select"><span>03</span> ALGORITMO</label><select id="algorithm-select"><option value="both">Comparar ambos</option><option value="brute">Força Bruta</option><option value="kmp">KMP</option></select></div>
+          <div id="form-error" class="form-error" role="alert" hidden></div>
+          <button class="button primary execute-button" type="submit">EXECUTAR BUSCA <span>→</span></button>
+        </form>
+        <div class="presets-block">
+          <div class="presets-label">EXEMPLOS REPRODUZÍVEIS</div>
+          <div class="preset-list" id="preset-list">
+            <button type="button" data-preset="classic"><span>01</span><b>Exemplo clássico</b><small>Uma ocorrência</small></button>
+            <button type="button" data-preset="overlap"><span>02</span><b>Sobrepostas</b><small>AAAAA / AAA</small></button>
+            <button type="button" data-preset="missing"><span>03</span><b>Inexistente</b><small>Nenhum match</small></button>
+            <button type="button" data-preset="adversarial"><span>04</span><b>Pior cenário</b><small>Prefixos longos</small></button>
+            <button type="button" data-preset="random"><span>05</span><b>Aleatório fixo</b><small>Semente 2025</small></button>
+          </div>
+          <button id="new-example" class="button ghost" type="button">GERAR NOVO EXEMPLO <span>↻</span></button>
+        </div>
+      </div>
+      <div id="results" class="results-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="visualizacao" class="section visualization-section">
+      <div class="shell">
+        <div class="section-heading split-heading light-heading">
+          <div><p class="eyebrow"><span></span> PASSO A PASSO</p><h2>Veja cada<br><em>comparação acontecer.</em></h2></div>
+          <p>Azul marca a comparação atual, verde confirma um match e vermelho evidencia o mismatch. No KMP, acompanhe quando a LPS evita que o texto volte.</p>
+        </div>
+        <div class="animation-toolbar" aria-label="Controles da animação">
+          <button id="prev-step" class="icon-button" type="button" aria-label="Passo anterior">←</button>
+          <button id="play-animation" class="button primary" type="button">INICIAR ANIMAÇÃO <span>▶</span></button>
+          <button id="pause-animation" class="button dark-outline" type="button">PAUSAR <span>Ⅱ</span></button>
+          <button id="next-step" class="icon-button" type="button" aria-label="Próximo passo">→</button>
+          <button id="reset-animation" class="text-button" type="button">REINICIAR</button>
+          <label class="speed-control" for="speed-range">VELOCIDADE <input id="speed-range" type="range" min="150" max="1400" value="700" step="50"><output id="speed-output">1,0×</output></label>
+        </div>
+        <div class="timeline"><span id="timeline-progress"></span></div>
+        <div id="visualizer-root" class="visualizer-grid"></div>
+      </div>
+    </section>
+
+    <section class="next-page shell"><span>PRÓXIMA ETAPA</span><div><h2>Meça o crescimento.</h2><a class="button primary" href="./experimentos.html">IR PARA EXPERIMENTOS <span>→</span></a></div></section>
+  </main>
+  <div id="site-footer"></div>
+  <script type="module" src="./js/comparador.js"></script>
+</body>
+</html>

@@ -3,8 +3,10 @@ import { buildLps, createLpsTrace } from './algorithms/lps.js';
 import { createKmpSearchTrace } from './algorithms/kmp.js';
 import { generateInput } from './benchmark/generators.js';
 import { createAnimationController } from './ui/animationController.js';
-import { setupBenchmarkUI } from './ui/benchmarkUI.js';
-import { PRESETS, executeMeasuredSearch, renderSearchResults, runValidationMatrix } from './ui/searchUI.js';
+import { PRESETS, executeMeasuredSearch, renderSearchResults } from './ui/searchUI.js';
+import { setupSiteShell } from './ui/siteShell.js';
+
+setupSiteShell('comparator');
 
 const elements = {
   form: document.querySelector('#search-form'),
@@ -51,15 +53,6 @@ document.querySelector('#new-example').addEventListener('click', () => {
   document.querySelectorAll('[data-preset]').forEach((item) => item.classList.remove('active'));
 });
 
-document.querySelector('#run-validation').addEventListener('click', () => {
-  const output = document.querySelector('#validation-output');
-  const result = runValidationMatrix();
-  const passed = result.failures.length === 0;
-  output.textContent = passed ? `${result.total} / ${result.total} APROVADOS` : `FALHAS: ${result.failures.join(', ')}`;
-  output.className = passed ? 'success' : 'failure';
-});
-
-setupBenchmarkUI();
 updateCounts();
 executeCurrentSearch(false);
 
@@ -71,20 +64,17 @@ function executeCurrentSearch(scrollToResults) {
 
   if (!pattern.length) return showError('Informe um padrão não vazio para iniciar a busca.');
   if (text.length > 350 && scrollToResults) {
-    showError('Para preservar a legibilidade da animação, use até 350 caracteres no comparador. Entradas maiores podem ser testadas no benchmark.');
-    return;
+    return showError('Use até 350 caracteres no comparador. Entradas maiores podem ser testadas nos experimentos.');
   }
 
   try {
     const result = executeMeasuredSearch(text, pattern);
     renderSearchResults(elements.results, result, { text, pattern, mode });
-
     const bruteTrace = createBruteForceTrace(text, pattern);
     const lpsTrace = createLpsTrace(pattern).map((step) => ({ phase: 'lps', step }));
     const { lps } = buildLps(pattern);
     const searchTrace = createKmpSearchTrace(text, pattern, lps).map((step) => ({ phase: 'search', step }));
     animation.setData({ text, pattern, mode, lps, bruteTrace, kmpTrace: [...lpsTrace, ...searchTrace] });
-
     if (scrollToResults) elements.results.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (error) {
     showError(error.message);

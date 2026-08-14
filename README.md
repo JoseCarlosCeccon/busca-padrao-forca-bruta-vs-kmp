@@ -35,6 +35,7 @@ O KMP primeiro constrói a tabela **LPS — Longest Proper Prefix which is also 
 
 ## Funcionalidades
 
+- arquitetura multipágina com início, comparador, experimentos e teoria;
 - comparador com texto, padrão e seleção de algoritmo;
 - presets clássico, sobreposto, inexistente, desfavorável e aleatório reprodutível;
 - ocorrências sobrepostas, como `AAAAA / AAA → [0, 1, 2]`;
@@ -91,10 +92,16 @@ O conteúdo pronto para publicação será criado em `dist/`.
 │   ├── charts/charts.js              # gráficos Chart.js
 │   ├── ui/                           # interface e controladores
 │   ├── visualization/                # renderizadores passo a passo
-│   └── main.js                       # integração da aplicação
+│   ├── home.js                       # inicialização da página inicial
+│   ├── comparador.js                 # integração do comparador
+│   ├── experimentos.js               # integração dos benchmarks
+│   └── teoria.js                     # validação na página teórica
 ├── public/og.png                     # cartão social do projeto
 ├── tests/algorithms.test.js          # testes automatizados
-├── index.html
+├── index.html                        # página inicial
+├── comparador.html                   # busca e animações
+├── experimentos.html                 # benchmarks e gráficos
+├── teoria.html                       # análise matemática
 ├── package.json
 └── vite.config.js
 ```
