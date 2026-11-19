@@ -169,10 +169,6 @@ Execute com `npm test`.
 
 O projeto usa caminhos relativos no build. O workflow **Publicar no GitHub Pages** é manual: no GitHub, abra **Actions**, selecione o workflow e clique em **Run workflow**. Antes da primeira publicação, configure **Settings → Pages → Source** como **GitHub Actions**.
 
-## Autores
-
-- Nome: ____________________________________
-- Matrícula: ________________________________
 
 ## Disciplina
 
